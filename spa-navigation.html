@@ -87,69 +87,30 @@
             const historyLengthElement = $(".history-length");
 
             const contents = {
-                homePage:
-                    "Chào mừng đến với trang chủ! Đây là nội dung của trang Home.",
-                aboutPage:
-                    "Thông tin về chúng tôi. Chúng tôi là công ty chuyên về công nghệ web.",
-                servicesPage:
+                home: "Chào mừng đến với trang chủ! Đây là nội dung của trang Home.",
+                about: "Thông tin về chúng tôi. Chúng tôi là công ty chuyên về công nghệ web.",
+                services:
                     "Các dịch vụ của chúng tôi: Thiết kế web, Lập trình ứng dụng, Tư vấn công nghệ.",
-                contactPage:
+                contact:
                     "Liên hệ với chúng tôi: Email: contact@example.com, Phone: 0123456789",
             };
 
             function loadContent(pageName) {
-                content.textContent = contents[pageName];
+                content.textContent = contents[pageName] ?? "";
                 historyLengthElement.textContent = `History Length: ${window.history.length}`;
             }
 
             function handleReload() {
-                const hash = location.hash;
+                const hash = location.hash.slice(1);
 
-                switch (true) {
-                    case hash.includes("#home"):
-                        loadContent("homePage");
-                        break;
-                    case hash.includes("#about"):
-                        loadContent("aboutPage");
-                        break;
-                    case hash.includes("#services"):
-                        loadContent("servicesPage");
-                        break;
-                    case hash.includes("#contact"):
-                        loadContent("contactPage");
-                        break;
-                    default:
-                        // reset
-                        content.textContent = "";
-                        historyLengthElement.textContent = `History Length: ${window.history.length}`;
-                }
+                loadContent(hash);
             }
-            homePage.addEventListener("click", () => {
-                loadContent("homePage");
-            });
 
-            aboutPage.addEventListener("click", () => {
-                loadContent("aboutPage");
-            });
+            // lắng nghe khi hash thay đổi
+            window.addEventListener("hashchange", handleReload);
 
-            servicesPage.addEventListener("click", () => {
-                loadContent("servicesPage");
-            });
-
-            contactPage.addEventListener("click", () => {
-                loadContent("contactPage");
-            });
-
-            // lắng nghe khi user click back/forward
-            window.addEventListener("popstate", function () {
-                handleReload();
-            });
-
-            // handle reload
+            // handle reload and initialize
             handleReload();
-
-            // hiển thị history.length khi vừa vào trang
-            historyLengthElement.textContent = `History Length: ${window.history.length}`;
         </script>
     </body>
 </html>
